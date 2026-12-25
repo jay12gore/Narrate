@@ -48,11 +48,11 @@ If the problem is how the voice sounds, describe it in words instead of attachin
 
 ## Set up the project
 
-You need Python 3.11 or 3.12. Fork the repository on GitHub, then run:
+You need Python 3.11 or 3.12. Run:
 
 ```bash
-git clone https://github.com/YOUR-USERNAME/YOUR-FORK.git
-cd YOUR-FORK
+git clone https://github.com/jay12gore/Narrate.git
+cd Narrate
 python3.11 -m venv venv
 source venv/bin/activate
 pip install "pocket-tts[audio]" "tokenizers<1" pyworld-prebuilt
@@ -67,7 +67,14 @@ Follow the README to get access to the voice cloning model.
 3. Keep each pull request to one change.
 4. Update the README if you change how something works.
 5. Test it using the checklist below.
-6. Open a pull request that says what changed, why, and which system you tested on.
+6. Click **Fork** on the [Narrate page](https://github.com/jay12gore/Narrate), then push your branch to your fork:
+
+   ```bash
+   git remote add fork https://github.com/YOUR-USERNAME/Narrate.git
+   git push fork short-description
+   ```
+
+7. Open a pull request that says what changed, why, and which system you tested on.
 
 ### Review and merging
 

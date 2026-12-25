@@ -185,7 +185,7 @@ def shape_voice(audio, rate, voice_path, match_pitch, speed, bold, smooth=0.0):
 def main():
     p = argparse.ArgumentParser(description="Narrate a script in your own voice")
     p.add_argument("script", type=Path)
-    p.add_argument("--voice", type=Path, required=True, help="clean WAV of you, about 10 s")
+    p.add_argument("--voice", type=Path, required=True, help="clean WAV of you, about 20-25 s")
     p.add_argument("--out", type=Path, default=Path("narration.wav"))
     p.add_argument("--redo", type=int, nargs="*", default=[], help="chunk numbers to retry")
     p.add_argument("--speed", type=float, default=1.0, help="1.1 is 10%% faster (0.7 to 1.5)")

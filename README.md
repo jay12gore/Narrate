@@ -20,7 +20,9 @@ python3.11 --version
 
 If the command isn't found, install Python 3.11 from [python.org](https://www.python.org/downloads/). On a Mac with Homebrew, you can run `brew install python@3.11` instead.
 
-**Open the project folder in a terminal.** Download this project. On a Mac, open Terminal, type `cd ` with a space after it, drag the project folder into the window and press Enter.
+**Download Narrate.** On the [Narrate page](https://github.com/jay12gore/Narrate), click **Code**, then **Download ZIP**, and unzip it. If you use Git, you can run `git clone https://github.com/jay12gore/Narrate.git` instead.
+
+**Open the project folder in a terminal.** On a Mac, open Terminal, type `cd ` with a space after it, drag the project folder into the window and press Enter.
 
 **Install Narrate:**
 
