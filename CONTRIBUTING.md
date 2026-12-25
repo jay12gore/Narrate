@@ -26,7 +26,8 @@ Contributions that make it easier to copy someone's voice without their consent 
 - A closer voice match, especially accent and rhythm
 - More natural speed and boldness controls
 - Tested instructions for Windows and Linux
-- A simple local page, for people who don't use a terminal
+- Easier installation, for people who don't use a terminal
+- Testing the page in Safari, Firefox and Edge
 
 ### Training our own model
 
@@ -39,7 +40,7 @@ Narrate uses Pocket TTS by Kyutai today. Training a model for a closer match is 
 Open an issue and include:
 
 1. Your computer and system, such as "MacBook Pro Apple M4 Pro, macOS 26"
-2. Your Python version, from `python --version`
+2. Your Python version, from `python --version`, and your browser if the problem is on the page
 3. The command you ran
 4. The last few lines of the error, with any token or private details removed
 5. What you expected to happen
@@ -90,12 +91,26 @@ There are no automated tests yet, so please check by hand:
 - [ ] `--redo 1` regenerates only the first part
 - [ ] `--speed 1.1` and `--bold 0.5` change the sound without regenerating the speech
 - [ ] A missing file gives a clear message
-- [ ] No recordings, tokens, `takes` or `venv` folders are in your commit
+- [ ] No recordings, tokens, `takes`, `app_data` or `venv` folders are in your commit
+
+If you changed the page, also check that:
+
+- [ ] Recording a voice and choosing a file both work
+- [ ] Creating, playing, redoing and downloading a narration all work
+- [ ] It still works in a narrow window, and with the keyboard only
+
+### What each file does
+
+| File | What it does |
+|---|---|
+| `narrate.py` | Creates the narration. It also runs as a terminal command |
+| `app.py` | Runs the page on the user's own computer |
+| `page.html` | The page itself: design, controls and recording |
 
 ### Code guidelines
 
 - Keep it simple. Narrate should stay small enough to read in one sitting.
-- Keep everything on the user's computer. Don't add anything that uploads scripts or recordings.
+- Keep everything on the user's computer. Don't add anything that uploads scripts or recordings, or that loads fonts, scripts or images from other websites.
 - Add a new dependency only when it's really needed, and check that it has a permissive license, such as MIT, BSD or Apache 2.0. GPL-licensed packages don't fit this project.
 - Write messages that someone who isn't a programmer can understand.
 

@@ -4,6 +4,12 @@ Turn a written script into narration in your own voice, on your own computer. It
 
 Narrate is for English and runs on ordinary computers, with no graphics card needed. It is a small tool built on [Pocket TTS](https://github.com/kyutai-labs/pocket-tts), an open speech model from Kyutai.
 
+## Demo
+
+
+
+*Turn the sound on. The voice in this demo is an AI copy of my own voice, made with Narrate.*
+
 ## What you need
 
 - A Mac, Windows or Linux computer
@@ -43,17 +49,24 @@ On Windows, use `py -3.11 --version` to check Python, and `py -3.11 -m venv venv
 
 **Each time you open a new terminal**, go to the project folder and run `source venv/bin/activate` again. Your prompt should start with `(venv)`.
 
-## Use
+## Use the page
 
-1. Record about 20-25 seconds of clean speech in a quiet room. Save it as `my_voice.wav`.
-2. Write your script in `script.txt`, with a blank line between paragraphs.
-3. Run:
+This is the easiest way. In the project folder, run:
 
 ```bash
-python narrate.py script.txt --voice my_voice.wav
+source venv/bin/activate
+python app.py
 ```
 
-Your narration is saved as `narration.wav`. On a Mac, play it with `open narration.wav`. The first run is slow because it downloads the model, so start with two or three sentences.
+Your browser opens the Narrate page. Keep the terminal window open while you use it, and press Control + C there to stop.
+
+1. **Add your voice.** Record it on the page, or choose a WAV, M4A or MP3 file. About 20-25 seconds of clear speech works best. You do this once.
+2. **Write your script.** Adjust the speed, boldness and smoothness if you like.
+3. **Create your narration.** Listen to it, redo any passage that doesn't sound right, then download it as a WAV file.
+
+The page runs on your computer only. Other people can't open it, and it doesn't send your voice or script anywhere. Start it with `python app.py`, because it doesn't work if you double-click `page.html`.
+
+The first narration is slow because it downloads the voice model.
 
 ### Write a script that reads well
 
@@ -70,7 +83,21 @@ Use plain text. Emojis, symbols and decorative text can make the voice break or 
 | 1️⃣ Record your voice | First, record your voice. |
 | 🔒 No subscription | No subscription. |
 
-### Mac tips
+## Use the terminal
+
+You can also create narrations with a command:
+
+1. Record about 20-25 seconds of clean speech in a quiet room. Save it as `my_voice.wav`.
+2. Write your script in `script.txt`, with a blank line between paragraphs.
+3. Run:
+
+```bash
+python narrate.py script.txt --voice my_voice.wav
+```
+
+Your narration is saved as `narration.wav`. On a Mac, play it with `open narration.wav`. The first run is slow because it downloads the model, so start with two or three sentences.
+
+### Mac tips for the terminal
 
 **Voice Memos recordings** are saved as `.m4a`, and renaming the file doesn't convert it. Put the recording in the project folder as `my_voice.m4a`, then run:
 
@@ -87,12 +114,16 @@ afconvert my_voice.m4a my_voice.wav -f WAVE -d LEI16 -c 1
 | `python3.11: command not found` | Install Python 3.11, then open a new terminal |
 | `Operation not permitted` on a Mac | macOS is blocking the terminal from that folder. Move the project out of Desktop, Documents or Downloads, for example into your home folder |
 | `'Tokenizer' object has no attribute 'get_vocab_size'` | Run `pip install "tokenizers<1"` |
-| `No module named ...` | Run `source venv/bin/activate`, then try again |
+| The page says Narrate isn't running | Run `python app.py` in the project folder, then reload the page |
+| The microphone is blocked | Allow it for the page in your browser, and for your browser in your computer's privacy settings. You can also choose a recording instead |
+| `No module named ...` or `these parts are missing` | Run `source venv/bin/activate`, then try again |
 | `Not found: my_voice.wav` or `script.txt` | Check that the file is in the project folder and the name matches exactly |
 | The voice breaks or skips words | Remove emojis, symbols and decorative letters from the script |
 | `The voice cloning model could not be downloaded` | Accept the model terms, then run `hf auth login` again |
 
-## Options
+## Terminal options
+
+The page has controls for speed, boldness, smoothness and pitch. In the terminal, use these:
 
 | Option | What it does |
 |---|---|
