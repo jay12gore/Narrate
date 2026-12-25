@@ -23,6 +23,10 @@ from pathlib import Path
 MAX_CHARS = 280  # long passages drift, so they are split at sentence ends
 
 
+class NarrateError(Exception):
+    """A problem the person can fix. The message says how."""
+
+
 def split_script(text):
     """Return a list of (chunk, is_last_in_paragraph)."""
     out = []
@@ -56,7 +60,7 @@ def load_voice(path):
     except Exception as e:
         if getattr(model, "has_voice_cloning", True):
             raise
-        raise SystemExit(
+        raise NarrateError(
             "The voice cloning model could not be downloaded.\n"
             "1. Accept the terms at https://huggingface.co/kyutai/pocket-tts\n"
             "2. Run: hf auth login\n"
@@ -182,6 +186,43 @@ def shape_voice(audio, rate, voice_path, match_pitch, speed, bold, smooth=0.0):
     return audio * min(peak, 0.95)
 
 
+def make_narration(chunks, voice_path, get_speaker, redo=(), match_pitch=True,
+                   speed=1.0, bold=0.0, smooth=0.0, takes=Path("takes"),
+                   report=lambda number, text, reused: None):
+    """Speak every chunk and join them. Return (audio, rate, [(start, end) in seconds]).
+
+    get_speaker is called only if something new has to be spoken. It returns
+    what load_voice returns.
+    """
+    import numpy as np
+    import soundfile as sf
+
+    takes.mkdir(exist_ok=True)
+    voice_id = hashlib.sha256(Path(voice_path).read_bytes()).hexdigest()
+    speak, audio, spans, rate, position = None, [], [], None, 0
+
+    for n, (text, ends_paragraph) in enumerate(chunks, 1):
+        key = repr((text, voice_id, "pocket"))
+        take = takes / (hashlib.sha256(key.encode()).hexdigest()[:16] + ".wav")
+        reused = take.exists() and n not in redo
+        if not reused and speak is None:
+            speak, model_rate = get_speaker()
+        report(n, text, reused)
+        if not reused:
+            # Write to a second file first, so stopping halfway never leaves a broken take.
+            part = take.with_suffix(".part.wav")
+            sf.write(part, speak(text), model_rate)
+            part.replace(take)
+        data, rate = sf.read(take, dtype="float32")
+        spans.append((position, position + len(data)))
+        audio += [data, np.zeros(int(rate * (0.5 if ends_paragraph else 0.2)), "float32")]
+        position += len(data) + len(audio[-1])
+
+    full = shape_voice(np.concatenate(audio), rate, voice_path, match_pitch, speed, bold, smooth)
+    stretch = len(full) / position / rate
+    return full, rate, [(start * stretch, end * stretch) for start, end in spans]
+
+
 def main():
     p = argparse.ArgumentParser(description="Narrate a script in your own voice")
     p.add_argument("script", type=Path)
@@ -208,29 +249,20 @@ def main():
         p.error("The script is empty")
 
     import soundfile as sf
-    import numpy as np
 
-    takes = Path("takes")
-    takes.mkdir(exist_ok=True)
-    voice_id = hashlib.sha256(args.voice.read_bytes()).hexdigest()
-    speak, audio, rate = None, [], None
+    def get_speaker():
+        print("Loading model (first run downloads it)...")
+        return load_voice(args.voice)
 
-    for n, (text, ends_paragraph) in enumerate(chunks, 1):
-        key = repr((text, voice_id, "pocket"))
-        take = takes / (hashlib.sha256(key.encode()).hexdigest()[:16] + ".wav")
-        if n in args.redo or not take.exists():
-            if speak is None:
-                print("Loading model (first run downloads it)...")
-                speak, model_rate = load_voice(args.voice)
-            print(f"[{n}/{len(chunks)}] {text[:60]}")
-            sf.write(take, speak(text), model_rate)
-        else:
-            print(f"[{n}/{len(chunks)}] unchanged, reusing")
-        data, rate = sf.read(take, dtype="float32")
-        audio += [data, np.zeros(int(rate * (0.5 if ends_paragraph else 0.2)), "float32")]
+    def report(n, text, reused):
+        print(f"[{n}/{len(chunks)}] " + ("unchanged, reusing" if reused else text[:60]))
 
-    full = shape_voice(np.concatenate(audio), rate, args.voice,
-                       not args.no_pitch_match, args.speed, args.bold, args.smooth)
+    try:
+        full, rate, _ = make_narration(
+            chunks, args.voice, get_speaker, args.redo, not args.no_pitch_match,
+            args.speed, args.bold, args.smooth, report=report)
+    except NarrateError as e:
+        raise SystemExit(str(e))
     sf.write(args.out, full, rate)
     print(f"Saved {args.out} ({len(full) / rate:.0f} seconds)")
 

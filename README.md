@@ -55,6 +55,21 @@ python narrate.py script.txt --voice my_voice.wav
 
 Your narration is saved as `narration.wav`. On a Mac, play it with `open narration.wav`. The first run is slow because it downloads the model, so start with two or three sentences.
 
+### Write a script that reads well
+
+Use plain text. Emojis, symbols and decorative text can make the voice break or skip words.
+
+- **Remove emojis and symbols**, such as 🎙️, 🔒, 1️⃣ and →.
+- **Replace decorative letters with normal ones.** Bold text copied from social media posts, such as 𝗡𝗮𝗿𝗿𝗮𝘁𝗲, is made of special symbols. Type it again as Narrate.
+- **End every line with a full stop**, including items in a list. Otherwise the lines run together.
+- **Leave a blank line between paragraphs** for a short pause.
+
+| Instead of | Write |
+|---|---|
+| 🎙️ 𝗖𝗮𝗻 𝘆𝗼𝘂𝗿 𝗹𝗮𝗽𝘁𝗼𝗽 𝗹𝗲𝗮𝗿𝗻? | Can your laptop learn? |
+| 1️⃣ Record your voice | First, record your voice. |
+| 🔒 No subscription | No subscription. |
+
 ### Mac tips
 
 **Voice Memos recordings** are saved as `.m4a`, and renaming the file doesn't convert it. Put the recording in the project folder as `my_voice.m4a`, then run:
@@ -74,6 +89,7 @@ afconvert my_voice.m4a my_voice.wav -f WAVE -d LEI16 -c 1
 | `'Tokenizer' object has no attribute 'get_vocab_size'` | Run `pip install "tokenizers<1"` |
 | `No module named ...` | Run `source venv/bin/activate`, then try again |
 | `Not found: my_voice.wav` or `script.txt` | Check that the file is in the project folder and the name matches exactly |
+| The voice breaks or skips words | Remove emojis, symbols and decorative letters from the script |
 | `The voice cloning model could not be downloaded` | Accept the model terms, then run `hf auth login` again |
 
 ## Options
