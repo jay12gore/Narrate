@@ -6,7 +6,7 @@ Narrate is for English and runs on ordinary computers, with no graphics card nee
 
 ## Demo
 
-
+https://github.com/user-attachments/assets/8da2829b-630f-4595-99c7-debc4e37930f
 
 *Turn the sound on. The voice in this demo is an AI copy of my own voice, made with Narrate.*
 
