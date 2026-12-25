@@ -1,0 +1,11 @@
+*.wav
+*.m4a
+*.mp3
+takes/
+venv*/
+__pycache__/
+.DS_Store
+.env
+script.txt
+story.txt
+compare.py
